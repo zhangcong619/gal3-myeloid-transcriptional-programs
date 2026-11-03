@@ -1,0 +1,19 @@
+# Exclude data, generated outputs, and local credentials.
+data/
+results/
+figures/
+*.csv
+*.tsv
+*.xlsx
+*.rds
+*.RData
+*.h5
+*.h5ad
+*.pdf
+*.png
+*.tif
+*.tiff
+*.log
+.Rhistory
+.Renviron
+.httr-oauth
