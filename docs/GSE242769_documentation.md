@@ -46,7 +46,7 @@ This repository distributes code and documentation only. It does not distribute 
 
 The v1.0.0 release included an unused GSE242769 projection helper defining five historical GRN modules, rather than the seven predefined modules. It did not execute a comparison, and no retained analysis script depended on it. That helper is excluded from the current repository contents; the existing v1.0.0 release and Git history remain intact. No replacement analysis or synthetic expression values were created. Figure 2/S2 code analyses GSE211119, while the Figure 6 synthesis uses GSE307127, GSE316055 and GSE213157. Neither workflow uses a GSE242769 projection.
 
-The existing Zenodo version DOI below archives v1.0.0 and does **not** contain this documentation update. A new version is required before the updated documentation can be described as archived in Zenodo.
+The existing Zenodo version DOI below archives v1.0.0 and does **not** contain this documentation update. An associated v1.0.1 draft exists as Zenodo record 24771136 under Concept DOI `10.5281/zenodo.23917465`, with reserved version DOI `10.5281/zenodo.24771136`. Both that record and the GitHub v1.0.1 Release remain unpublished drafts. Final licensing and synchronization of the archive with the current GitHub commit remain pending; this documentation must not yet be described as publicly archived in v1.0.1.
 
 ## References and source URLs
 

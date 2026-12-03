@@ -6,4 +6,4 @@ type: software
 abstract: "Final R analysis code for a multi-dataset study of context-dependent Galectin-3-associated myeloid transcriptional programmes."
 repository-code: "https://github.com/zhangcong619/gal3-myeloid-transcriptional-programs"
 authors:
-  - family-names: "zhangcong619"
+  - family-names: "zhangcong"

@@ -42,8 +42,12 @@ This release is code-only by design. Several scripts consume intermediate object
 
 ## Archive status (2026-12-03 audit)
 
-The published [v1.0.0 archive](https://doi.org/10.5281/zenodo.23917466) predates the GSE242769 documentation update. It retains the original files and does not contain the current `docs/GSE242769_documentation.md`. The [Concept DOI](https://doi.org/10.5281/zenodo.23917465) identifies the version series. The updated GitHub documentation must not be described as included in v1.0.0; a new Zenodo version is pending.
+The published [v1.0.0 archive](https://doi.org/10.5281/zenodo.23917466) predates the GSE242769 documentation update. It retains the original files and does not contain the current `docs/GSE242769_documentation.md`. The [Concept DOI](https://doi.org/10.5281/zenodo.23917465) identifies the version series. An associated Zenodo v1.0.1 draft exists as record 24771136 with reserved DOI `10.5281/zenodo.24771136`. The Zenodo record and GitHub v1.0.1 Release are unpublished drafts; the reserved DOI must not be cited as a public archive. Final licensing, archive synchronization and publication approval remain pending. The updated GitHub documentation is not part of the published v1.0.0 archive.
+
+## License status
+
+The v1.0.1 software license is pending confirmation of the rights needed to license all retained contributions. No MIT license has been granted in this repository, and no `LICENSE` file or `license` field in `CITATION.cff` is supplied. The published Zenodo v1.0.0 record displays CC-BY-4.0; that historical metadata is not treated here as proof of authority to relicense the code. No change to the published v1.0.0 license is made by this update. Third-party packages and reference data remain subject to their own terms.
 
 ## Citation
 
-Please cite the associated manuscript when available and cite the versioned release DOI shown in the repository's Zenodo archive. No publication details or author/ORCID metadata are invented here.
+The confirmed creator display name is `zhangcong`, as recorded in `CITATION.cff`. This name does not establish ownership of every contribution. Please cite the associated manuscript when available and use a published version DOI for the version actually used. No manuscript publication details, additional author names, ORCID identifiers or affiliations are supplied.
