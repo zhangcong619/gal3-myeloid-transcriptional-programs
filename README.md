@@ -4,9 +4,13 @@ Final R analysis code for the multi-dataset study of context-dependent Galectin-
 
 ## Public datasets
 
-The analyses use these public GEO series: [GSE295174](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE295174), [GSE295173](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE295173), [GSE211119](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE211119), [GSE242769](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE242769), [GSE307127](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE307127), [GSE316055](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE316055), [GSE213157](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE213157), [GSE95426](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE95426), [GSE174412](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE174412), and [GSE298597](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE298597).
+The study screened the following ten public GEO series; their analytical roles differ, and GSE242769 was excluded from module-level inference as explained below: [GSE295174](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE295174), [GSE295173](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE295173), [GSE211119](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE211119), [GSE242769](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE242769), [GSE307127](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE307127), [GSE316055](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE316055), [GSE213157](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE213157), [GSE95426](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE95426), [GSE174412](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE174412), and [GSE298597](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE298597).
 
 No raw or processed research data, result tables, figures, Seurat objects, RDS/RData files, or other data-storage files are distributed here. Download the original records from GEO and place local files under a directory referenced by `GAL3_DATA_ROOT`.
+
+### GSE242769 handling
+
+GSE242769 was retained in the dataset screening inventory for descriptive consideration, but was not included in module-level inference because the deposited vehicle expression matrix was incomplete and only one pooled library was available per condition. Each pooled library comprised three male mice, so the independent observation unit was one pooled library (`n = 1`) per condition. The incomplete vehicle matrix prevents reliable determination of module-score direction; this dataset is not evidence that Gal-3 had no effect or that its effect matched or opposed vehicle. See the detailed [GSE242769 documentation](docs/GSE242769_documentation.md).
 
 ## Frozen seven modules
 
@@ -14,14 +18,14 @@ Exact membership is defined in [`R/00_common/frozen_modules.R`](R/00_common/froz
 
 ## Repository structure and workflow
 
-Run scripts within numbered directories in order after downloading relevant GEO series and setting `GAL3_DATA_ROOT`. `R/00_common` contains frozen modules and accession metadata. `R/01_human_trauma` covers the donor-resolved LGALS3/TAMS/GRN sender state and Figure 1/S1. `R/02_retinal_TD139` covers GSE211119 and Figure 2/S2. `R/03_Gal3_exposure` contains GSE242769 directional projection. `R/04_Lag3_perturbation` covers GSE307127 and Figure 3/S3. `R/05_Trem2_Tyrobp` covers GSE316055 and Figure 4/S4. `R/06_AD_inflammatory_challenge` covers GSE213157 and Figure 5. `R/07_marrow_genotype` covers GSE95426/GSE174412/GSE298597 and Figure 7/S7. `R/08_cross_dataset_synthesis` performs Result 6 synthesis and Figure 6/S6.
+Run scripts within numbered directories in order after downloading relevant GEO series and setting `GAL3_DATA_ROOT`. `R/00_common` contains frozen modules and accession metadata. `R/01_human_trauma` covers the donor-resolved LGALS3/TAMS/GRN sender state and Figure 1/S1. `R/02_retinal_TD139` covers GSE211119 and Figure 2/S2. The GSE242769 screening and exclusion record is documented in `docs/GSE242769_documentation.md`; no GSE242769 inference script is included. `R/04_Lag3_perturbation` covers GSE307127 and Figure 3/S3. `R/05_Trem2_Tyrobp` covers GSE316055 and Figure 4/S4. `R/06_AD_inflammatory_challenge` covers GSE213157 and Figure 5. `R/07_marrow_genotype` covers GSE95426/GSE174412/GSE298597 and Figure 7/S7. `R/08_cross_dataset_synthesis` performs Result 6 synthesis and Figure 6/S6.
 
 The scripts retain the submitted workflow's biological replicate units, contrasts, thresholds, module scoring, coverage checks, and multiple-testing rules. Raw matrices are never pooled across studies.
 
 ## Figure mapping
 
 - Figure 1/S1: `R/01_human_trauma/`
-- Figure 2/S2: `R/02_retinal_TD139/` and `R/03_Gal3_exposure/`
+- Figure 2/S2: `R/02_retinal_TD139/` (GSE211119 only; GSE242769 supplies no assessable module-direction result).
 - Figure 3/S3: `R/04_Lag3_perturbation/`
 - Figure 4/S4: `R/05_Trem2_Tyrobp/`
 - Figure 5/S5: `R/06_AD_inflammatory_challenge/`
@@ -34,7 +38,11 @@ The scripts target R 4.x. Packages referenced by the final scripts are listed in
 
 ## Reproducibility limitations
 
-This release is code-only by design. Several scripts consume intermediate objects generated by earlier stages and therefore require users to download GEO inputs and execute the workflow in order. GSE242769 is directional evidence because deposited libraries pooled biological mice; GSE95426 is mapping-limited supportive evidence; and GSE213157 uses the deposited DESeq2-VST matrix. The final scripts were syntax-inspected and path-wrapped, but full execution was not possible because R and its packages are unavailable and excluded research data are not redistributed.
+This release is code-only by design. Several scripts consume intermediate objects generated by earlier stages and therefore require users to download GEO inputs and execute the workflow in order. GSE242769 is retained for screening and descriptive consideration only: each condition has one pooled library made from three male mice, and the deposited vehicle matrix is incomplete, so seven-module directionality and formal inference are not assessable. GSE95426 is mapping-limited supportive evidence; and GSE213157 uses the deposited DESeq2-VST matrix. The earlier release applied portability path wrappers. This documentation audit checked file contents and dependencies; it did not verify R parsing or execute the analyses because R and its packages are unavailable on the audit workstation. No new scientific analysis was performed.
+
+## Archive status (2026-12-03 audit)
+
+The published [v1.0.0 archive](https://doi.org/10.5281/zenodo.23917466) predates the GSE242769 documentation update. It retains the original files and does not contain the current `docs/GSE242769_documentation.md`. The [Concept DOI](https://doi.org/10.5281/zenodo.23917465) identifies the version series. The updated GitHub documentation must not be described as included in v1.0.0; a new Zenodo version is pending.
 
 ## Citation
 

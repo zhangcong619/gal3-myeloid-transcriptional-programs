@@ -1,8 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the associated manuscript and the versioned release."
 title: "Galectin-3-associated myeloid transcriptional programmes"
-version: "1.0.0"
-date-released: "2026-11-03"
+version: "1.0.1"
 type: software
 abstract: "Final R analysis code for a multi-dataset study of context-dependent Galectin-3-associated myeloid transcriptional programmes."
 repository-code: "https://github.com/zhangcong619/gal3-myeloid-transcriptional-programs"
