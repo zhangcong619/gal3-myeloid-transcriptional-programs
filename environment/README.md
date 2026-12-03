@@ -1,2 +1,1 @@
-R version: R 4.x (exact runtime unavailable on the audit workstation).
-Packages referenced by final scripts are listed in R_dependencies.txt.
+R_dependencies.txt records the packages referenced by the retained R scripts and versions installed on the 2026-12-03 audit workstation. R 4.6.1 parsed all 31 retained R files without executing them. These versions are not a verified reconstruction of the original analysis environment. No data, package binaries or generated results are distributed here.

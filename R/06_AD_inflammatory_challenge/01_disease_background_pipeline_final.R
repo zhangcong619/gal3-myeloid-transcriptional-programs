@@ -87,7 +87,8 @@ gal3_path <- function(p) {
   root <- Sys.getenv("GAL3_DATA_ROOT", unset = getwd())
   root <- normalizePath(root, winslash = "/", mustWork = FALSE)
   sub("^E:/AD3", root, p)
-}options(stringsAsFactors = FALSE)
+}
+options(stringsAsFactors = FALSE)
 
 ############################################################
 # 0. PATHS / CONSTANTS
